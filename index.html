@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <link rel="icon" href="./images/Google-favicon-vector.png">
+    <link rel="stylesheet" href="./main.css">
+    <script src="https://kit.fontawesome.com/af19511c6d.js" crossorigin="anonymous"></script>
+    <script defer crs="./main.js"></script>
+</head>
+<body>
+
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li>
+                    <a class="link" href="">Gmail</a>
+                </li>
+                <li>
+                    <a class="link" href="">Images</a>
+                </li>
+                <li>
+                    <div class="circle__shadow">
+                        <a class="menu__icon" href=""><i class="fa-solid fa-bars"></i></a>
+                    </div>
+                </li>
+                <li>
+                    <div class="circle__shadow">
+                        <a class="user__icon" href=""><span>J</span></a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Content -->
+    <section class="content__section">
+        <div class="content__wrapper">
+            <img class="logo__img" src="./images/Google_2015_logo.svg.webp" alt="Google Logo Image">
+            <div class="search__bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="search__input" class="search__input" type="text">
+                <i class="fa-solid fa-keyboard"></i>
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            <div class="search__btns">
+                <button class="google__search__btn">Google Search</button>
+                <button class="lucky__search__btn">I'm Feeling Lucky</button>
+            </div>
+            <div class="language">
+                <p>Google Offered in: <a href="">Maori</a></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- footer -->
+    <footer>
+        <div class="footer__content upper__footer">
+            <p>New Zeeland</p>
+        </div>
+        <div class="footer__content lower__footer">
+            <ul class="lower__left__footer">
+                <li>
+                    <a href="">About</a>
+                </li>
+                <li>
+                    <a href="">Adversiting</a>
+                </li>
+                <li>
+                    <a href="">Business</a>
+                </li>
+                <li>
+                    <a href="">How Search Works</a>
+                </li>
+            </ul>
+            <ul class="lower__right__footer">
+                <li>
+                    <a href="">Privacy</a>
+                </li>
+                <li>
+                    <a href="">Terms</a>
+                </li>
+                <li>
+                    <a href="">Settings</a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const searchInput = document.querySelector("#search__input");
+        const googleBtn = document.querySelector(".google__search__btn");
+        const luckyBtn = document.querySelector(".lucky__search__btn");
+      
+        // Enter bosilganda oddiy qidiruv
+        searchInput.addEventListener("keydown", function (event) {
+          if (event.code === "Enter") {
+            event.preventDefault(); // sahifa refresh bo‘lmasin
+            search();
+          }
+        });
+      
+        // Oddiy qidiruv
+        googleBtn.addEventListener("click", () => {
+          search();
+        });
+      
+        // I'm Feeling Lucky
+        luckyBtn.addEventListener("click", () => {
+          luckySearch();
+        });
+      
+        function search() {
+          const input = searchInput.value.trim();
+          if (!input) return;
+          window.location.href =
+            "https://www.google.com/search?q=" + encodeURIComponent(input);
+        }
+      
+        function luckySearch() {
+          const input = searchInput.value.trim();
+          if (!input) return;
+          window.location.href =
+            "https://www.google.com/search?btnI=I&q=" + encodeURIComponent(input);
+        }
+      </script>
+      
+
+</body>
+</html>
